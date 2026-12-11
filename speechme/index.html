@@ -1,32 +1,300 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speech Me Support</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speech Me</title>
+<meta name="claude:search" content="Product page for Speech Me, an iPhone app that follows a student's speech as they read it aloud, highlighting each word, waiting through questions and picking up where they left off, with practice games. Deep space-purple page with starfield, lime accents, phone screenshots, a games grid, privacy notes and a support FAQ. Similar to an App Store app landing page.">
+<meta name="description" content="Speech Me follows along as you give your speech, highlighting each word, waiting during questions and finding your place again. Practice games, trophies and streaks. Free, no ads.">
+<meta property="og:title" content="Speech Me: never lose your place">
+<meta property="og:description" content="Your speech scrolls and highlights as you talk, waits through questions and picks right back up. Plus practice games for kids. Free, no ads.">
+<meta property="og:image" content="img/present.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#170a33;--sky2:#24104d;--card:#ffffff12;--line:#ffffff22;--ink:#fff;--mute:#cdc3e8;--lime:#b6f23f;--pink:#ff5fae;--sun:#ffd23f;--sea:#3fd8e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 17px/1.55 ui-rounded,"SF Pro Rounded",Nunito,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 32% 62%,#fff8,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#fffa,transparent),radial-gradient(1px 1px at 86% 48%,#fff7,transparent),radial-gradient(1.5px 1.5px at 52% 86%,#fff8,transparent),radial-gradient(1px 1px at 6% 78%,#fff6,transparent),radial-gradient(1px 1px at 92% 82%,#fff8,transparent),radial-gradient(1.5px 1.5px at 44% 34%,#fff6,transparent),
+ radial-gradient(900px 600px at 85% -10%,#5b2a9e 0%,transparent 60%),radial-gradient(800px 600px at -10% 60%,#3b1670 0%,transparent 60%),var(--sky);background-size:420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,auto,auto,auto}
+img{max-width:100%;display:block}
+a{color:var(--lime)}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.02em}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.lede{font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:var(--mute)}
+mark{background:var(--sun);color:#1b1030;border-radius:8px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+nav{position:sticky;top:0;z-index:5;background:#170a33cc;backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+nav .me{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;margin-right:auto}
+nav .me img{width:32px;height:32px;border-radius:9px}
+nav a.l{color:var(--mute);text-decoration:none;font-size:16px}
+nav a.l:hover{color:#fff}
+.get{background:var(--lime);color:#1b1030;border-radius:99px;padding:7px 16px;font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:620px){nav a.l{display:none}}
+
+.hero{padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .icon{width:100px;height:100px;border-radius:24px;box-shadow:0 10px 40px #ff5fae55;margin-bottom:24px}
+.hero .lede{margin:22px 0 30px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.store{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #fff6;border-radius:14px;padding:9px 18px 9px 14px;text-decoration:none;line-height:1.1;font-family:-apple-system,sans-serif}
+.store svg{width:26px;height:26px}
+.store small{display:block;font-size:11px;opacity:.85}
+.store b{font-size:19px;font-weight:600}
+.meta{color:var(--mute);font-size:15px}
+.stage{position:relative;height:clamp(440px,48vw,640px);align-self:end}
+.phone{background:#07040f;border-radius:48px;padding:9px;box-shadow:0 0 0 1.5px #4a3a6e,0 40px 90px #0009;width:clamp(210px,22vw,300px)}
+.phone img{border-radius:40px;width:100%}
+.stage .phone{position:absolute;bottom:-80px}
+.stage .p1{left:2%;transform:rotate(-5deg)}
+.stage .p2{right:4%;bottom:-30px;transform:rotate(3deg);z-index:1}
+.bubble{position:absolute;z-index:2;background:#fff;color:#1b1030;border-radius:22px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:0 12px 30px #0006;white-space:nowrap}
+.bubble.q{left:0;top:16%}
+.bubble.q::after{content:"";position:absolute;left:26px;bottom:-8px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.b{right:0;top:42%;background:var(--lime)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:460px}.bubble.q{left:4%}.bubble.b{right:2%}}
+
+.figs{padding:30px max(5vw,16px);background:#ffffff0d;border-block:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.figs b{display:block;font-size:clamp(26px,3vw,38px);font-weight:900;color:var(--lime)}
+.figs span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.feat+.feat{padding-top:0}
+.feat.flip .txt{order:2}
+.feat .txt .lede{margin-top:18px}
+.kick{color:var(--lime);font-weight:900;font-size:17px;margin-bottom:12px}
+.shot{display:flex;justify-content:center;gap:18px;padding:28px 0;border-radius:40px;background:var(--card);border:1px solid var(--line)}
+.shot .phone{width:clamp(200px,20vw,270px)}
+.shot .phone+.phone{margin-top:48px}
+@media(max-width:820px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.shot .phone{width:min(44%,240px)}}
+
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px}
+.steps i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-style:normal;font-weight:900;color:#1b1030}
+
+.games .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+.game{border-radius:28px;padding:22px 18px 24px;color:#1b1030;min-height:200px}
+.game svg{width:44px;height:44px;margin-bottom:12px}
+.game p{font-size:15px;margin-top:8px;opacity:.85}
+@media(max-width:980px){.games .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.center{text-align:center;max-width:760px;margin:0 auto}
+.center .lede{margin-top:16px}
+
+.gal{padding-inline:0}
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-inline:max(5vw,16px);max-width:1280px;margin:0 auto 34px}
+.gal .btns{display:flex;gap:10px}
+.gal button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:20px;cursor:pointer}
+.gal button:hover{background:#ffffff33}
+button:focus-visible,a:focus-visible,.rail:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 auto;margin:0;scroll-snap-align:center;text-align:center}
+.rail .phone{width:clamp(200px,24vw,260px)}
+.rail figcaption{color:var(--mute);font-size:15px;margin-top:16px}
+
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{border-radius:36px;padding:clamp(28px,4vw,48px)}
+.panel .lede{margin-top:14px}
+.panel.a{background:var(--card);border:1px solid var(--line)}
+.panel.b{background:linear-gradient(160deg,#ff7ab8,#ff4f8b);color:#fff}
+.panel.b .lede{color:#fff1f8}
+.panel svg{width:44px;height:44px;margin-bottom:18px}
+.tiers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tiers span{background:#ffffff33;border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px}
+@media(max-width:820px){.duo .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.faq .wrap{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:900;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mute);margin-top:10px}
+.contact{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.contact p{color:var(--mute)}
+.btn{display:inline-block;background:var(--lime);color:#1b1030;border-radius:99px;padding:12px 22px;font-weight:900;text-decoration:none}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{all:unset;display:flex;gap:22px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header><a class="brand" href="/">Lovan Labs</a></header>
-<main>
-  <h1>Speech Me support</h1>
-  <p class="lead">Help with following along, practice games and trophies.</p>
 
-  <h2>Contact</h2>
-  <p>Email <a href="mailto:support@lovanlabs.com?subject=Speech%20Me">support@lovanlabs.com</a>. Tell us your device and what happened. We usually reply within two working days.</p>
+<nav aria-label="Speech Me">
+  <div class="wrap">
+    <a class="me" href="#top"><img src="img/icon.png" alt="">Speech Me</a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#games">Games</a>
+    <a class="l" href="#privacy">Privacy</a>
+    <a class="l" href="#support">Support</a>
+    <a class="get" href="#top">Get the app</a>
+  </div>
+</nav>
 
-  <h2>Common questions</h2>
-  <h3>The highlight isn't keeping up with me</h3>
-  <p>Speak clearly at a normal pace and keep the phone within a few feet of you. A quiet room helps a lot. If you skip ahead or go back, keep reading — Speech Me finds your place again after a few words.</p>
-  <h3>What happens when someone asks a question?</h3>
-  <p>Answer it normally. When you go back to your speech, Speech Me recognizes where you started reading again and picks up from there.</p>
-  <h3>Speech recognition isn't working</h3>
-  <p>Check that Speech Me has Microphone and Speech Recognition permission in Settings › Privacy &amp; Security.</p>
-  <h3>Who is the tip jar for?</h3>
-  <p>The tip jar is behind a grown-up check, so children can't open it by accident. Tips are optional and don't unlock anything.</p>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <img class="icon" src="img/icon.png" alt="Speech Me app icon">
+      <h1>Never lose<br>your place.</h1>
+      <p class="lede">Paste in your speech and start talking. Speech Me <mark>highlights each word</mark> as you say it, waits while you answer a question, then picks right back up where you left off.</p>
+      <div class="cta">
+        <a class="store" href="#top" aria-label="Coming soon on the App Store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v9m-4-4 4 4 4-4"/></svg>
+          <span><small>Coming soon on the</small><b>App Store</b></span>
+        </a>
+        <span class="meta">Free · iPhone · made for students</span>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="bubble q">“Wait, how many hearts?”</div>
+      <div class="bubble b">Found your place ✓</div>
+      <div class="phone p1"><img src="img/home.jpg" alt=""></div>
+      <div class="phone p2"><img src="img/present.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
 
-  <p><a href="/speechme/privacy.html">Privacy policy</a></p>
-</main>
-<footer>© 2026 Lovan Labs</footer>
+<section class="figs" aria-label="At a glance">
+  <div class="wrap">
+    <div><b>5</b><span>practice games</span></div>
+    <div><b>Q&amp;A ready</b><span>waits, then finds your place</span></div>
+    <div><b>Nothing saved</b><span>your voice isn't recorded</span></div>
+    <div><b>$0</b><span>no ads, no subscription</span></div>
+  </div>
+</section>
+
+<section class="band feat" id="features">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick">Showtime</div>
+      <h2>Your speech follows you.</h2>
+      <p class="lede">No more losing your spot when you look up at the audience. The words you're saying light up and the page scrolls by itself, at your pace, not a teleprompter's.</p>
+      <ol class="steps">
+        <li><i style="background:var(--lime)">1</i><span>Paste in your speech from anywhere</span></li>
+        <li><i style="background:var(--sun)">2</i><span>Tap start and talk like you normally would</span></li>
+        <li><i style="background:var(--pink)">3</i><span>Skip a line or go back: it catches up in a few words</span></li>
+      </ol>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/home.jpg" alt="My Speeches, with three saved speeches"></div>
+      <div class="phone"><img src="img/present.jpg" alt="A speech with the current words highlighted in yellow"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat flip">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick">Questions? No problem.</div>
+      <h2>Answer the question. Then keep going.</h2>
+      <p class="lede">When someone asks a question, just answer it. Speech Me waits quietly while you talk about other things, then notices the moment you're back in your speech and jumps to the right line.</p>
+      <p class="lede" style="margin-top:14px">Make it yours, too: seven highlight colors, highlighter or underline, one word or the whole sentence, and big or small text.</p>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/zapper.jpg" alt="Filler Zapper counting ums and likes, with a pace meter"></div>
+      <div class="phone"><img src="img/vanish.jpg" alt="Vanishing Words hiding parts of the speech"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band games" id="games">
+  <div class="wrap">
+    <div class="center">
+      <h2>Practice feels like a game.</h2>
+      <p class="lede">Five games in the Practice Gym turn rehearsing into something kids actually want to do. Every round earns XP toward levels, streaks and badges in the Trophy Room.</p>
+    </div>
+    <div class="grid" id="gamegrid"></div>
+  </div>
+</section>
+
+<section class="band gal" aria-label="Screenshots">
+  <div class="head">
+    <h2>Take a look.</h2>
+    <div class="btns"><button id="prev" aria-label="Previous screenshot">‹</button><button id="next" aria-label="Next screenshot">›</button></div>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="band duo" id="privacy">
+  <div class="wrap">
+    <div class="panel a">
+      <svg viewBox="0 0 48 48" fill="none" stroke="var(--lime)" stroke-width="2.8" stroke-linejoin="round"><path d="M24 4 8 10v12c0 11 7 18 16 22 9-4 16-11 16-22V10Z"/><path d="m17 24 5 5 9-10" stroke-linecap="round"/></svg>
+      <h2>Private by design.</h2>
+      <p class="lede">Speech Me listens only to follow along. On iPhones that support it, recognition runs entirely on the phone. Nothing you say is recorded or saved, and there's no account, no tracking and no ads.</p>
+      <p style="margin-top:14px"><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="panel b">
+      <svg viewBox="0 0 48 48" fill="#fff"><path d="M24 42 8 26C3 21 4 12 11 9c5-2 10 0 13 5 3-5 8-7 13-5 7 3 8 12 3 17Z"/></svg>
+      <h2>Free for every speaker.</h2>
+      <p class="lede">Nothing is locked. Grown-ups can leave an optional tip to support the app. It sits behind a quick grown-up check, so kids can't wander in by accident.</p>
+      <div class="tiers"><span>Coffee $1.99</span><span>Lunch $4.99</span><span>Standing Ovation $9.99</span><span>Your own amount</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="support">
+  <div class="wrap">
+    <h2>Support</h2>
+    <p class="lede" style="margin-top:14px">Help with following along, practice games and trophies.</p>
+    <div style="margin-top:26px">
+      <details><summary>The highlight isn't keeping up with me</summary><p>Speak clearly at a normal pace and keep the phone within a few feet of you. A quiet room helps a lot. If you skip ahead or go back, keep reading. Speech Me finds your place again after a few words.</p></details>
+      <details><summary>What happens when someone asks a question?</summary><p>Answer it normally. When you go back to your speech, Speech Me recognizes where you started reading again and picks up from there.</p></details>
+      <details><summary>Speech recognition isn't working</summary><p>Check that Speech Me has Microphone and Speech Recognition permission in Settings › Privacy &amp; Security.</p></details>
+      <details><summary>Can I try it without talking?</summary><p>Yes. Turn on the Pretend reader in the Style tab and a robot voice reads your speech, so you can watch Speech Me follow along and stop for a pretend question.</p></details>
+      <details><summary>Who is the tip jar for?</summary><p>The tip jar is behind a grown-up check, so children can't open it by accident. Tips are optional and don't unlock anything.</p></details>
+    </div>
+    <div class="contact">
+      <div><h3>Still stuck?</h3><p>Email support@lovanlabs.com with your device and what happened. We usually reply within two working days.</p></div>
+      <a class="btn" href="mailto:support@lovanlabs.com?subject=Speech%20Me">Email support</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <span>© 2026 Lovan Labs</span>
+    <nav aria-label="Footer"><a href="../index.html">Lovan Labs</a><a href="../musicgrader/index.html">Music Grader</a><a href="../onmyway/index.html">On My Way</a><a href="privacy.html">Privacy</a><a href="#support">Support</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const icon={
+    ghost:'<path d="M10 42V20a14 14 0 0 1 28 0v22l-5-4-4 4-5-4-5 4-4-4Z" fill="#fff" stroke="#1b1030" stroke-width="2.5" stroke-linejoin="round"/><circle cx="19" cy="21" r="2.5" fill="#1b1030"/><circle cx="29" cy="21" r="2.5" fill="#1b1030"/>',
+    vanish:'<rect x="5" y="12" width="14" height="8" rx="3" fill="#1b1030"/><rect x="23" y="12" width="20" height="8" rx="3" fill="#1b1030" opacity=".35"/><rect x="5" y="26" width="22" height="8" rx="3" fill="#1b1030" opacity=".35"/><rect x="31" y="26" width="12" height="8" rx="3" fill="#1b1030"/>',
+    zap:'<path d="M27 4 9 27h13l-3 17 20-25H26Z" fill="#fff" stroke="#1b1030" stroke-width="2.5" stroke-linejoin="round"/>',
+    ask:'<path d="M8 10h32v22H22l-9 8v-8H8Z" fill="#fff" stroke="#1b1030" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 17a4 4 0 1 1 5 4c-1 .5-1 1.5-1 2.5" fill="none" stroke="#1b1030" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="28" r="1.6" fill="#1b1030"/>',
+    cards:'<rect x="12" y="6" width="26" height="34" rx="5" fill="#1b1030" opacity=".35" transform="rotate(10 25 23)"/><rect x="9" y="8" width="26" height="34" rx="5" fill="#fff" stroke="#1b1030" stroke-width="2.5"/><path d="M15 19h14M15 26h10" stroke="#1b1030" stroke-width="2.5" stroke-linecap="round"/>'};
+  const games=[["ghost","Ghost Pace","A ghost reads at the perfect speed. Stay right next to it!","#8fd3ff"],
+    ["vanish","Vanishing Words","Words disappear as you go. Say them from memory to bring them back.","#ffb3e1"],
+    ["zap","Filler Zapper","Every “um”, “like” and “you know” gets zapped, with a pace meter.","#ffd23f"],
+    ["ask","Surprise Questions","Pretend audience members interrupt. Answer, then pick back up.","#ff8fa0"],
+    ["cards","Cue Cards","Your speech, auto-turned into key-word flash cards.","#9cf28f"]];
+  document.getElementById('gamegrid').innerHTML=games.map(([k,t,d,c])=>`<div class="game" style="background:${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${icon[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const shots=[["home","Your speeches"],["present","Showtime"],["practice","Practice Gym"],["vanish","Vanishing Words"],["zapper","Filler Zapper"],["cards","Cue Cards"]];
+  const rail=document.getElementById('rail');
+  rail.innerHTML=shots.map(([f,c])=>`<figure><div class="phone"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
+  const step=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+22),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  rail.tabIndex=0;rail.setAttribute('aria-label','Screenshots, scroll sideways');
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+}
+</script>
 </body>
 </html>

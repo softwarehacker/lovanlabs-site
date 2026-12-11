@@ -1,34 +1,325 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Music Grader Support</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Music Grader</title>
+<meta name="claude:search" content="Product page for Music Grader, an iPhone and iPad app that listens to a student play and grades the take against the sheet music. Deep indigo hero with app screenshots in phone frames, feature sections, a screenshot gallery, privacy notes and a support FAQ. Similar to an App Store app landing page.">
+<meta name="description" content="Music Grader listens while you play and grades your take against the sheet music: pitch, rhythm, notes and tempo. Violin, flute, guitar, voice and piano. Free, no ads, private.">
+<meta property="og:title" content="Music Grader: your practice, graded">
+<meta property="og:description" content="Play along with the sheet music and get an honest grade, with what to work on next. Free, no ads, all on your device.">
+<meta property="og:image" content="img/results.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c16);--alt:light-dark(#f4f4fb,#14142a);--ink:light-dark(#14142b,#ececf6);--mute:light-dark(#5b5d73,#a5a7c0);--line:light-dark(#e4e4f0,#262645);--deep:#16134a;--deep2:#221d6b;--accent:#5b5bf0;--good:#22c27a;--warm:#ff9b2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{margin:0}
+.lede{font-size:clamp(18px,1.8vw,22px);line-height:1.45}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+nav .me{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;margin-right:auto}
+nav .me img{width:30px;height:30px;border-radius:8px}
+nav a.l{color:#c9c8ff;text-decoration:none;font-size:15px}
+nav a.l:hover{color:#fff}
+.get{background:#fff;color:var(--deep);border-radius:99px;padding:7px 16px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:620px){nav a.l{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 80% 0%,#3a33b8 0%,transparent 60%),var(--deep);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px #0006;margin-bottom:24px}
+.hero .lede{color:#cfd0ff;margin:20px 0 30px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.store{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #fff5;border-radius:12px;padding:9px 18px 9px 14px;text-decoration:none;line-height:1.1}
+.store svg{width:26px;height:26px}
+.store small{display:block;font-size:11px;opacity:.85}
+.store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.meta{color:#b3b3ec;font-size:15px}
+.stage{position:relative;height:clamp(420px,46vw,620px);align-self:end}
+.phone{background:#0b0b12;border-radius:48px;padding:9px;box-shadow:0 0 0 1.5px #3b3b52,0 40px 80px #0008;width:clamp(210px,22vw,300px)}
+.phone img{border-radius:40px;width:100%}
+.stage .phone{position:absolute;bottom:-90px}
+.stage .p1{left:4%;transform:rotate(-4deg)}
+.stage .p2{right:4%;bottom:-40px;transform:rotate(3deg);z-index:1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:440px}.stage .p1{left:2%}.stage .p2{right:2%}}
+
+/* figures */
+.figs{background:var(--deep2);color:#fff;padding:30px max(5vw,16px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.figs b{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.02em}
+.figs span{color:#c9c8ff;font-size:15px}
+@media(max-width:700px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* features */
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.feat+.feat{padding-top:0}
+.feat.flip .txt{order:2}
+.feat .txt p{color:var(--mute);margin-top:18px}
+.kick{color:var(--accent);font-weight:700;font-size:17px;margin-bottom:12px}
+.feat ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;color:var(--ink)}
+.feat li svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.shot{display:flex;justify-content:center;gap:18px;padding:28px 0;border-radius:36px;background:var(--alt)}
+.shot .phone{width:clamp(200px,20vw,270px);box-shadow:0 0 0 1.5px #3b3b52,0 24px 50px #14142b33}
+.shot .phone+.phone{margin-top:48px}
+@media(max-width:820px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.shot .phone{width:min(44%,240px)}}
+
+/* grade bars */
+.bars{margin-top:26px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
+.bar b{text-align:right}
+
+/* instruments */
+.inst{background:var(--alt)}
+.inst .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.inst .card{background:var(--bg);border-radius:24px;padding:24px 20px;border:1px solid var(--line)}
+.inst .card svg{width:40px;height:40px;color:var(--accent);margin-bottom:14px}
+.inst .card p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:980px){.inst .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.center{text-align:center;max-width:760px;margin:0 auto}
+.center p{color:var(--mute);margin-top:16px}
+
+/* gallery */
+.gal{background:var(--deep);color:#fff;padding-inline:0}
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-inline:max(5vw,16px);max-width:1280px;margin:0 auto 34px}
+.gal .btns{display:flex;gap:10px}
+.gal button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:20px;cursor:pointer}
+.gal button:hover{background:#ffffff33}
+.gal button:focus-visible,a:focus-visible{outline:3px solid #9b9bff;outline-offset:3px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 auto;margin:0;scroll-snap-align:center;text-align:center}
+.rail .phone{width:clamp(200px,24vw,260px)}
+.rail figcaption{color:#c9c8ff;font-size:15px;margin-top:16px}
+
+/* privacy + free */
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{border-radius:32px;padding:clamp(28px,4vw,48px)}
+.panel p{margin-top:14px}
+.panel.a{background:var(--alt)}
+.panel.a p{color:var(--mute)}
+.panel.b{background:linear-gradient(160deg,#5b5bf0,#3b31c9);color:#fff}
+.panel.b p{color:#e4e3ff}
+.panel svg{width:44px;height:44px;margin-bottom:18px}
+.tiers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tiers span{background:#ffffff26;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+@media(max-width:820px){.duo .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* support */
+.faq .wrap{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mute);margin-top:10px}
+.contact{margin-top:34px;background:var(--alt);border-radius:24px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;text-decoration:none}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{all:unset;display:flex;gap:22px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header><a class="brand" href="/">Lovan Labs</a></header>
-<main>
-  <h1>Music Grader support</h1>
-  <p class="lead">Help with recording, grading and scanning sheet music.</p>
 
-  <h2>Contact</h2>
-  <p>Email <a href="mailto:support@lovanlabs.com?subject=Music%20Grader">support@lovanlabs.com</a>. Tell us your device, the piece you were playing and what happened. We usually reply within two working days.</p>
+<nav aria-label="Music Grader">
+  <div class="wrap">
+    <a class="me" href="#top"><img src="img/icon.png" alt="">Music Grader</a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#instruments">Instruments</a>
+    <a class="l" href="#privacy">Privacy</a>
+    <a class="l" href="#support">Support</a>
+    <a class="get" href="#top">Get the app</a>
+  </div>
+</nav>
 
-  <h2>Common questions</h2>
-  <h3>The grade seems too harsh or too easy</h3>
-  <p>Move the strictness setting toward Novice or Expert. The kind grade forgives a repeated mistake, retries and pauses; switch between kind and strict grades in Settings.</p>
-  <h3>It isn't hearing me well</h3>
-  <p>Practice in a quiet room with the phone a few feet away, pointed toward you. Background music, TV and fans make notes harder to hear.</p>
-  <h3>A scanned page came out wrong</h3>
-  <p>Take the photo straight on, in good light, with the whole page in view. If the app warns that the photo is dark or blurry, retake it. Open “Check the scan” to fix a wrong note, key or time signature in a tap.</p>
-  <h3>Which instruments work?</h3>
-  <p>Violin, flute, guitar, voice (including choir parts) and piano.</p>
-  <h3>Does it need the internet?</h3>
-  <p>No. Listening, grading and scanning all happen on your device. Only the optional “look it up online” step for a scanned piece uses the internet.</p>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <img class="icon" src="img/icon.png" alt="Music Grader app icon">
+      <h1>Your practice,<br>graded.</h1>
+      <p class="lede">Play along with the sheet music and Music Grader listens to every note. You get an honest grade for pitch, rhythm, notes and tempo, plus what to work on next.</p>
+      <div class="cta">
+        <a class="store" href="#top" aria-label="Coming soon on the App Store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v9m-4-4 4 4 4-4"/></svg>
+          <span><small>Coming soon on the</small><b>App Store</b></span>
+        </a>
+        <span class="meta">Free · iPhone and iPad</span>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone p1"><img src="img/record.jpg" alt=""></div>
+      <div class="phone p2"><img src="img/results.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
 
-  <p><a href="/musicgrader/privacy.html">Privacy policy</a></p>
-</main>
-<footer>© 2026 Lovan Labs</footer>
+<section class="figs" aria-label="At a glance">
+  <div class="wrap">
+    <div><b>5</b><span>instruments, voice included</span></div>
+    <div><b>Novice → Expert</b><span>strictness you set</span></div>
+    <div><b>On device</b><span>no account, no uploads</span></div>
+    <div><b>$0</b><span>no ads, no subscription</span></div>
+  </div>
+</section>
+
+<section class="band feat" id="features">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick">Follow along</div>
+      <h2>The music lights up as you play.</h2>
+      <p class="lede">Pick a piece and press record. A count-in, the starting note and a steady tempo guide get you going, then the sheet follows you line by line and lights each note as you hit it.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Spoken count-in and the key's chord before you start</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Stops by itself when you play the last note</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Letter names or do-re-mi, sheet or notes view</span></li>
+      </ul>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/practice.jpg" alt="Amazing Grace sheet music ready to record"></div>
+      <div class="phone"><img src="img/record.jpg" alt="Recording, with the current note lit on the sheet"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat flip">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick">Grades that teach</div>
+      <h2>Know exactly where the points went.</h2>
+      <p class="lede">Every take gets a grade and a breakdown. Tap in to see your pitch track against the written notes, which bar slipped, and one or two things to fix next time.</p>
+      <div class="bars" aria-label="Example breakdown from a sample take">
+        <div class="bar"><span>Pitch</span><i style="--w:86%;--c:var(--accent)"></i><b>86%</b></div>
+        <div class="bar"><span>Rhythm</span><i style="--w:96%;--c:#9b5cf0"></i><b>96%</b></div>
+        <div class="bar"><span>Notes</span><i style="--w:95%;--c:var(--good)"></i><b>95%</b></div>
+        <div class="bar"><span>Tempo</span><i style="--w:100%;--c:var(--warm)"></i><b>100%</b></div>
+      </div>
+      <p>The kind grade forgives a repeated mistake, retries and pauses, so beginners see progress. Slide to Expert when you're ready for the strict truth.</p>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/results.jpg" alt="A take graded 90, A, with pitch, rhythm, notes and tempo scores"></div>
+      <div class="phone"><img src="img/details.jpg" alt="Where the points went, and the pitch track"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick">Chords too</div>
+      <h2>Piano chords. Guitar strums.</h2>
+      <p class="lede">Music Grader hears every note of a chord, so it grades both hands on piano and every strum on guitar. You'll see which chord was late and which string didn't ring.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Chord boxes with fingerings for guitar</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Choir parts: sing soprano, alto, tenor or bass</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Built-in tuner for strings, A = 440 to 443</span></li>
+      </ul>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/piano.jpg" alt="A piano piece on the grand staff"></div>
+      <div class="phone"><img src="img/tuner.jpg" alt="The tuner with violin strings"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band inst" id="instruments">
+  <div class="wrap">
+    <div class="center">
+      <h2>Bring your own music.</h2>
+      <p class="lede">Start with songs for each level, from first lessons to advanced. Or snap a photo of a printed page: Music Grader reads the notes, lets you check the scan, and you're ready to play. MusicXML from MuseScore, Finale, Sibelius and Noteflight opens too.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6c4 0 5 4 3 7l-2 3c3 2 4 6 2 9-1 2-1 4 1 6 3 3 2 10-6 11-6 1-12-3-11-9 0-3 3-4 4-6 1-3-3-5-1-9 1-3 5-3 7-4l2-4c0-2 0-4 1-4ZM12 42 32 6"/></svg><h3>Violin</h3><p>Intonation and rhythm, note by note.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 40 40 8M12 30l3 3M18 24l3 3M24 18l3 3M33 10l4 4"/></svg><h3>Flute</h3><p>From first notes to advanced pieces.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="31" r="11"/><circle cx="17" cy="31" r="3"/><path d="m24 23 16-16M37 6l5 5"/></svg><h3>Guitar</h3><p>Melodies, plus strummed chords graded string by string.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="17" y="5" width="14" height="24" rx="7"/><path d="M10 23a14 14 0 0 0 28 0M24 37v6M17 43h14"/></svg><h3>Voice</h3><p>Finds your octave and follows the lyrics. Choir parts too.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M14 10v28M24 10v28M34 10v28" /><path d="M11 10h6v16h-6zM21 10h6v16h-6zM31 10h6v16h-6z" fill="currentColor"/></svg><h3>Piano</h3><p>Both hands, every note of every chord.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" aria-label="Screenshots">
+  <div class="head">
+    <h2>Take a look.</h2>
+    <div class="btns"><button id="prev" aria-label="Previous screenshot">‹</button><button id="next" aria-label="Next screenshot">›</button></div>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="band duo" id="privacy">
+  <div class="wrap">
+    <div class="panel a">
+      <svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"><path d="M24 4 8 10v12c0 11 7 18 16 22 9-4 16-11 16-22V10Z"/><path d="m17 24 5 5 9-10" stroke-linecap="round"/></svg>
+      <h2>Private by design.</h2>
+      <p class="lede">Listening, grading and scanning all happen on your device. There's no account to make, no tracking and nothing uploaded. Your recordings stay with you unless you choose to share one.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="panel b">
+      <svg viewBox="0 0 48 48" fill="#fff"><path d="M24 42 8 26C3 21 4 12 11 9c5-2 10 0 13 5 3-5 8-7 13-5 7 3 8 12 3 17Z"/></svg>
+      <h2>Free for every student.</h2>
+      <p class="lede">No ads. No subscription. Nothing locked. If Music Grader helps your practice, you can leave a tip in the app to support new songs and features.</p>
+      <div class="tiers"><span>Coffee $1.99</span><span>Lunch $4.99</span><span>Standing Ovation $9.99</span><span>Your own amount</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="support">
+  <div class="wrap">
+    <h2>Support</h2>
+    <p class="lede" style="color:var(--mute);margin-top:14px">Help with recording, grading and scanning sheet music.</p>
+    <div style="margin-top:26px">
+      <details><summary>The grade seems too harsh or too easy</summary><p>Move the strictness setting toward Novice or Expert. The kind grade forgives a repeated mistake, retries and pauses; switch between kind and strict grades in Settings.</p></details>
+      <details><summary>It isn't hearing me well</summary><p>Practice in a quiet room with the phone a few feet away, pointed toward you. Background music, TV and fans make notes harder to hear.</p></details>
+      <details><summary>A scanned page came out wrong</summary><p>Take the photo straight on, in good light, with the whole page in view. If the app warns that the photo is dark or blurry, retake it. Open “Check the scan” to fix a wrong note, key or time signature in a tap.</p></details>
+      <details><summary>Which instruments work?</summary><p>Violin, flute, guitar, voice (including choir parts) and piano.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Listening, grading and scanning all happen on your device. Only the optional “look it up online” step for a scanned piece uses the internet.</p></details>
+      <details><summary>A grade looks wrong. How do I report it?</summary><p>On the results screen, tap Share, then “Send recording &amp; music”. It sends that one take and its sheet music to us so we can see what went wrong. Nothing is sent unless you do this.</p></details>
+    </div>
+    <div class="contact">
+      <div><h3>Still stuck?</h3><p style="color:var(--mute)">Email support@lovanlabs.com with your device, the piece and what happened. We usually reply within two working days.</p></div>
+      <a class="btn" href="mailto:support@lovanlabs.com?subject=Music%20Grader">Email support</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <span>© 2026 Lovan Labs</span>
+    <nav aria-label="Footer"><a href="../index.html">Lovan Labs</a><a href="../speechme/index.html">Speech Me</a><a href="../onmyway/index.html">On My Way</a><a href="privacy.html">Privacy</a><a href="#support">Support</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const shots=[["practice","Pick a piece"],["record","Play along"],["results","Get your grade"],["details","See where the points went"],["piano","Chords on piano"],["tuner","Tune up first"]];
+  const rail=document.getElementById('rail');
+  rail.innerHTML=shots.map(([f,c])=>`<figure><div class="phone"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
+  const step=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+22),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  rail.tabIndex=0;rail.setAttribute('aria-label','Screenshots, scroll sideways');
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+}
+</script>
 </body>
 </html>
