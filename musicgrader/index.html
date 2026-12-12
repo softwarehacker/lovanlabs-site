@@ -75,7 +75,7 @@ nav a.l:hover{color:#fff}
 .feat ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
 .feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;color:var(--ink)}
 .feat li svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
-.shot{display:flex;justify-content:center;gap:18px;padding:28px 0;border-radius:36px;background:var(--alt)}
+.shot{display:flex;justify-content:center;align-items:flex-start;gap:18px;padding:28px 0;border-radius:36px;background:var(--alt)}
 .shot .phone{width:clamp(200px,20vw,270px);box-shadow:0 0 0 1.5px #3b3b52,0 24px 50px #14142b33}
 .shot .phone+.phone{margin-top:48px}
 @media(max-width:820px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.shot .phone{width:min(44%,240px)}}
@@ -231,13 +231,32 @@ footer a{color:var(--mute)}
       <p class="lede">Music Grader hears every note of a chord, so it grades both hands on piano and every strum on guitar. You'll see which chord was late and which string didn't ring.</p>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Chord boxes with fingerings for guitar</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Choir parts: sing soprano, alto, tenor or bass</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Strict or kind grading, from beginner to expert</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Built-in tuner for strings, A = 440 to 443</span></li>
       </ul>
     </div>
     <div class="shot">
       <div class="phone"><img src="img/piano.jpg" alt="A piano piece on the grand staff"></div>
       <div class="phone"><img src="img/tuner.jpg" alt="The tuner with violin strings"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kick">For choir singers</div>
+      <h2>Sing your part. With the choir.</h2>
+      <p class="lede">Open a four-part hymn and Music Grader asks which part you sing, once. Your line lights up on the music, the other parts play along on piano, and you're graded on just your part.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Soprano, alto, tenor or bass, remembered for every piece</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>The rest of the choir plays along, no headphones needed</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Sang a different part? It notices and offers to grade that one</span></li>
+      </ul>
+    </div>
+    <div class="shot">
+      <div class="phone"><img src="img/choir-part.jpg" alt="Choosing your choir part: soprano, alto, tenor or bass"></div>
+      <div class="phone"><img src="img/choir.jpg" alt="The tenor line highlighted in a hymn, with Sing with the choir turned on"></div>
     </div>
   </div>
 </section>
@@ -277,8 +296,8 @@ footer a{color:var(--mute)}
     <div class="panel b">
       <svg viewBox="0 0 48 48" fill="#fff"><path d="M24 42 8 26C3 21 4 12 11 9c5-2 10 0 13 5 3-5 8-7 13-5 7 3 8 12 3 17Z"/></svg>
       <h2>Free for every student.</h2>
-      <p class="lede">No ads. No subscription. Nothing locked. If Music Grader helps your practice, you can leave a tip in the app to support new songs and features.</p>
-      <div class="tiers"><span>Coffee $1.99</span><span>Lunch $4.99</span><span>Standing Ovation $9.99</span><span>Your own amount</span></div>
+      <p class="lede">No ads. No subscription. Nothing locked. If Music Grader helps your practice, you can leave a tip in the app to support new songs and features. Every tip adds applause to your Applause Meter, from Ticket Holder to Hall of Fame.</p>
+      <div class="tiers"><span>🎵 Encore $1.99</span><span>💐 Bouquet $4.99</span><span>👏 Standing Ovation $9.99</span><span>🎶 Your own amount</span></div>
     </div>
   </div>
 </section>
