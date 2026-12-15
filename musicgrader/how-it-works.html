@@ -137,6 +137,20 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a{color:var(--mute)}
+@media(max-width:600px){
+  .formula{font-size:11.5px;line-height:1.75;padding:14px}
+  .formula .c{display:none}
+  .formula .c0{display:inline}
+  .math{font-size:12px}
+  .params{font-size:13px}
+  .params th,.params td{padding:7px 6px}
+  .tablewrap .params{min-width:0!important}
+  #benchTable th:nth-child(n+2):nth-child(-n+4),#benchTable td:nth-child(n+2):nth-child(-n+4){display:none}
+  .phone-only{display:block!important}
+  .water div{grid-template-columns:96px minmax(0,1fr) 48px}
+}
+.phone-only{display:none}
+#trace{touch-action:pan-y}
 @media (prefers-reduced-motion: reduce){.pipe a:after{animation:none}*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -180,7 +194,7 @@ footer a{color:var(--mute)}
   <div class="wrap">
     <div class="kick">Interactive · one take, start to finish</div>
     <h2>Watch the grader work on a real take.</h2>
-    <p class="sub">This is <i>Amazing Grace</i> on violin by a simulated intermediate player, recorded through a simulated phone in a bedroom. Because we generated it, we know exactly what was played, so you can check the app's measurements against the truth. The thin line is the pitch the app measured. Each bold bar is a written note at its written pitch, placed where it was played and colored by its verdict; the shaded band around it is the in-tune tolerance. Hover to read the raw measurements, click a note to see its math, and change the grading level to see the app's real results at each one.</p>
+    <p class="sub">This is <i>Amazing Grace</i> on violin by a simulated intermediate player, recorded through a simulated phone in a bedroom. Because we generated it, we know exactly what was played, so you can check the app's measurements against the truth. The thin line is the pitch the app measured. Each bold bar is a written note at its written pitch, placed where it was played and colored by its verdict; the shaded band around it is the in-tune tolerance. Hover (or drag a finger) to read the raw measurements, tap a note to see its math, and change the grading level to see the app's real results at each one.</p>
     <div class="grid2">
       <div class="panel">
         <div class="row" style="justify-content:space-between">
@@ -192,7 +206,7 @@ footer a{color:var(--mute)}
           <div class="seg" id="zoom" role="group" aria-label="Zoom" style="margin:0"><button type="button" aria-pressed="true">12 s</button><button type="button" aria-pressed="false">Whole take</button></div>
           <input type="range" id="pan" min="0" max="1" step="0.001" value="0" aria-label="Scroll through the take" style="flex:1;min-width:160px">
         </div>
-        <div class="readout" id="readout">Hover the chart to read the measurements.</div>
+        <div class="readout" id="readout"></div>
         <div class="legend">
           <span style="--c:var(--good)">Good</span><span style="--c:var(--close)">Close</span><span style="--c:var(--off)">Off</span><span style="--c:var(--miss)">Missed</span><span style="--c:var(--trace)">Measured pitch (f₀)</span><span style="--c:#7b7bff55">Loudness, −60…0 dB</span>
         </div>
@@ -275,12 +289,13 @@ footer a{color:var(--mute)}
         <div class="readout" id="alignOut"></div>
       </div>
       <div>
-        <div class="formula"><span class="c">// one cell of the grid</span>
+        <div class="formula"><span class="c c0">// one cell of the grid</span>
 pair  = <span class="h">min(|Δpitch|, 3)</span> + <span class="h">min(beats off, 2)</span>·w
 cost[i][j] = min(
   cost[i-1][j-1] + pair,  <span class="c">// paired</span>
-  cost[i-1][j]   + <span class="h">1.5</span>,   <span class="c">// written note missed</span>
-  cost[i][j-1]   + <span class="h">1.2</span>)   <span class="c">// extra sound</span></div>
+  cost[i-1][j]   + <span class="h">1.5</span>,   <span class="c">// missed</span>
+  cost[i][j-1]   + <span class="h">1.2</span>)   <span class="c">// extra</span></div>
+        <p class="note phone-only">The three ways into a cell: pair the notes, miss the written note (1.5), or count the sound as extra (1.2).</p>
         <ul class="rules">
           <li><b>Pass 1: notes first.</b> Timing barely counts (w = 0.05) against a steady tempo from your first note. A pause or a restart makes a steady-tempo guess wrong, so the pitches decide.</li>
           <li><b>Passes 2 and 3: your own timeline.</b> A piecewise-linear timeline is drawn through the confidently matched notes, so a pause shifts what follows instead of throwing it off. The grid is solved again against it, with w = 1.</li>
@@ -339,8 +354,9 @@ note   = 0.55·pitch + 0.45·rhythm
     <p class="sub">Every written note is worth an equal share of 100. The app's “Where the points went” chart rebuilds the grade from 100 as a sum of losses, and our tests check that it adds up exactly.</p>
     <div class="formula">grade  = 100 · Σ note / N                    <span class="c">// N written notes</span>
        − min(15, 2 · extras · min(1, 60/N))     <span class="c">// strays: 2 points each, less in long pieces</span>
-grade ×= 0.9 + 0.1 · tempo                      <span class="c">// tempo: |played ÷ marked − 1| vs ±30 / 12 / 5 %,</span>
-                                                <span class="c">//        full inside, 0 at twice that</span></div>
+grade ×= 0.9 + 0.1 · tempo                      <span class="c">// tempo: |played ÷ marked − 1| vs ±30 / 12 / 5 %,</span><span class="c">
+                                                //        full inside, 0 at twice that</span></div>
+    <p class="note phone-only">N is the number of written notes. Stray sounds cost 2 points each (less in pieces over 60 notes, 15 at most). The tempo credit compares your tempo with the marked one: full within ±30 / 12 / 5 % (Novice / Intermediate / Expert), falling to 0 at twice that.</p>
     <ul class="rules">
       <li><b>Stopped early?</b> You're graded on what you played, up to the last note you reached. The rest wasn't attempted, so it isn't counted as missed.</li>
       <li><b>Slides and overtones aren't extra notes</b> (voice and violin). A pitch caught for a moment an octave, an octave and a fifth, or two octaves above a note you're sounding is an overtone. A brief pitch between two notes, or a scoop into one, is a slide. Only extras are forgiven, so a note the music calls for is never dropped.</li>
@@ -391,6 +407,7 @@ grade ×= 0.9 + 0.1 · tempo                      <span class="c">// tempo: |pla
     <p class="sub">Every change to the grader runs against a bench of synthetic performances, where we know exactly what was played. Each one is a piece rendered by a virtual player with a set habit (out of tune, rushed, missing notes…) and played back through simulated rooms. The table averages four pieces. The numbers are real output from our test runs.</p>
     <div class="seg" id="benchInst" role="group" aria-label="Instrument"></div>
     <div class="tablewrap" style="margin-top:14px"><table class="params" id="benchTable" style="min-width:640px"></table></div>
+    <p class="note phone-only" id="benchPhone"></p>
     <p class="note">F1: how many notes the app found (100 = every note, nothing invented). Onset ± and cents ±: mean distance between measured and true start time and pitch. A synthetic take is cleaner than a real one: overtones, rooms and phones make real recordings harder, which is why we also check real takes by hand.</p>
     <div class="two">
       <div>
@@ -477,6 +494,9 @@ levelButtons(document.getElementById('levels'), setLevel);
 levelButtons(document.getElementById('levels2'), setLevel);
 
 const tr = document.getElementById('trace');
+const touch = matchMedia('(hover: none)').matches;
+const hint = touch ? 'Drag across the chart to read the measurements; tap a note to see its math.' : 'Hover the chart to read the measurements; click a note to see its math.';
+document.getElementById('readout').textContent = hint;
 let TR = null, hoverX = null;
 let span = 12, v0 = 0;
 function xOf(t) { return 46 + ((t - v0) / span) * (TR.w - 56); }
@@ -569,7 +589,7 @@ tr.addEventListener('pointermove', e => {
   }
   drawTrace();
 });
-tr.addEventListener('pointerleave', () => { hoverX = null; drawTrace(); });
+tr.addEventListener('pointerleave', () => { if (touch) return; hoverX = null; drawTrace(); });
 tr.addEventListener('click', e => {
   const r = tr.getBoundingClientRect(), t = tOf(e.clientX - r.left), y = e.clientY - r.top;
   const top = 10, bottom = TR.h - laneH - 26, m = lowM + (bottom - y) / (bottom - top) * (highM - lowM);
@@ -598,7 +618,7 @@ function renderGrade() {
 }
 function renderCard() {
   const L = T.levels[li], el = document.getElementById('card');
-  if (sel === null) { el.innerHTML = '<h3>Click a note</h3><p class="sub" style="margin-top:8px">Pick any box in the chart to see exactly how it was scored at this level, and what the player really did.</p>'; return; }
+  if (sel === null) { el.innerHTML = '<h3>Pick a note</h3><p class="sub" style="margin-top:8px">Tap or click any note in the chart to see exactly how it was scored at this level, and what the player really did.</p>'; return; }
   const n = L.notes[sel], s = T.score[sel], tol = L.tolerance, w = tol.lengthWeight;
   const vcol = C[n.verdict] || C.missed;
   let m = '';
@@ -749,16 +769,19 @@ function renderCard() {
 
 // ---------------------------------------------------------------- credit curves
 function drawCurves() {
-  const cv = document.getElementById('curves'), S = setup(cv), g = S.g, L = T.levels[li].tolerance;
+  const cv = document.getElementById('curves'), narrow = cv.clientWidth < 560;
+  cv.setAttribute('height', narrow ? 480 : 300);
+  const S = setup(cv), g = S.g, L = T.levels[li].tolerance;
   g.clearRect(0, 0, S.w, S.h);
   const panels = [
     { label: '|cents|', max: Math.max(100, 3 * L.cents), f: x => pitchCredit(x, L.cents), col: '#7b7bff', tol: L.cents, unit: '¢' },
     { label: '|ms|', max: Math.max(300, 3.5 * L.ms), f: x => timingCredit(x, L.ms), col: '#c879ff', tol: L.ms, unit: ' ms' },
     { label: 'sounded ÷ written', min: 0, max: 2, f: lengthCredit, col: C.trace, tol: null, unit: '×' },
   ];
-  const pw = (S.w - 20) / 3;
+  const pw = (S.w - 20) / 3, ph = S.h / 3;
   panels.forEach((p, k) => {
-    const x0 = 10 + k * pw + 18, x1 = 10 + (k + 1) * pw - 8, y0 = 16, y1 = S.h - 36;
+    const x0 = narrow ? 28 : 10 + k * pw + 18, x1 = narrow ? S.w - 12 : 10 + (k + 1) * pw - 8;
+    const y0 = narrow ? k * ph + 18 : 16, y1 = narrow ? (k + 1) * ph - 34 : S.h - 36, by = narrow ? (k + 1) * ph - 6 : S.h - 8;
     const lo = p.min || 0, X = v => x0 + (v - lo) / (p.max - lo) * (x1 - x0), Y = v => y1 - v * (y1 - y0);
     g.strokeStyle = '#ffffff14'; g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.moveTo(x0, Y(1)); g.lineTo(x1, Y(1)); g.stroke();
     if (p.tol) { g.fillStyle = '#22c27a14'; g.fillRect(x0, y0, X(p.tol) - x0, y1 - y0); }
@@ -766,8 +789,8 @@ function drawCurves() {
     g.strokeStyle = p.col; g.lineWidth = 2.2; g.beginPath();
     for (let i = 0; i <= 200; i++) { const v = lo + (p.max - lo) * i / 200; const X_ = X(v), Y_ = Y(p.f(v)); i ? g.lineTo(X_, Y_) : g.moveTo(X_, Y_); } g.stroke();
     g.fillStyle = C.dim; g.font = '10px ' + css('--mono'); g.textAlign = 'center';
-    g.fillText(p.label, (x0 + x1) / 2, S.h - 8);
-    const ticks = p.tol ? [0, p.tol, 2 * p.tol, p === panels[1] ? 3 * p.tol : null].filter(v => v !== null && v <= p.max) : [0, 0.35, 0.7, 1, 1.3, 1.65, 2];
+    g.fillText(p.label, (x0 + x1) / 2, by);
+    const ticks = p.tol ? [0, p.tol, 2 * p.tol, p === panels[1] ? 3 * p.tol : null].filter(v => v !== null && v <= p.max) : (x1 - x0 < 260 ? [0, 0.7, 1.3, 2] : [0, 0.35, 0.7, 1, 1.3, 1.65, 2]);
     ticks.forEach(v => g.fillText(p.tol ? Math.round(v) : v, X(v), y1 + 14));
     g.textAlign = 'left'; g.fillStyle = C.mute; g.fillText(p.tol ? `full within ±${Math.round(p.tol)}${p.unit}` : 'full in 0.7–1.3×', x0, y0 - 4);
   });
@@ -782,6 +805,8 @@ function drawCurves() {
     const rows = B[inst].rows;
     document.getElementById('benchTable').innerHTML = `<thead><tr><th>Virtual player</th><th>F1</th><th>Onset ±</th><th>Cents ±</th><th>Novice</th><th>Intermediate</th><th>Expert</th></tr></thead><tbody>` +
       Object.entries(rows).map(([k, v]) => `<tr><td>${label[k] || k}</td><td class="n">${v[0].toFixed(0)}</td><td class="n">${v[1].toFixed(0)} ms</td><td class="n">${v[3].toFixed(1)}¢</td><td class="n">${v[4].toFixed(1)}</td><td class="n">${v[5].toFixed(1)}</td><td class="n">${v[6].toFixed(1)}</td></tr>`).join('') + '</tbody>';
+    const R = Object.values(rows), range = (i, d) => { const lo = Math.min(...R.map(v => v[i])).toFixed(d), hi = Math.max(...R.map(v => v[i])).toFixed(d); return lo === hi ? lo : lo + '–' + hi; };
+    document.getElementById('benchPhone').textContent = `Note detection (F1): ${range(0, 0)} in every scenario. Onsets within ${range(1, 0)} ms and pitch within ${range(3, 1)}¢ of the truth. Turn your phone sideways for the full table.`;
   }
   seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { inst = b.textContent.toLowerCase(); seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(); }));
   show();
