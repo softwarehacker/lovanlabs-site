@@ -15,7 +15,8 @@
 <style>
 :root{color-scheme:dark;--bg:#07071a;--panel:#0e0e2a;--panel2:#13133a;--ink:#ececf6;--mute:#9a9cc0;--dim:#6b6d92;--line:#23234d;--accent:#7b7bff;--accent2:#5b5bf0;--trace:#9ff3ff;--good:#22c27a;--close:#ffb03a;--off:#ff5470;--miss:#7d7fa6;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px}
+@media(hover:hover){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--accent)}
 h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.025em;margin:0}
@@ -147,6 +148,9 @@ footer a{color:var(--mute)}
   .tablewrap .params{min-width:0!important}
   #benchTable th:nth-child(n+2):nth-child(-n+4),#benchTable td:nth-child(n+2):nth-child(-n+4){display:none}
   .phone-only{display:block!important}
+  .panel{box-shadow:none}
+  nav.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#07071a}
+  .hero:before{mask-image:none;-webkit-mask-image:none;opacity:.5}
   .water div{grid-template-columns:96px minmax(0,1fr) 48px}
 }
 .phone-only{display:none}
@@ -454,7 +458,7 @@ grade ×= 0.9 + 0.1 · tempo                      <span class="c">// tempo: |pla
 (() => {
 const T = JSON.parse(document.getElementById("take-data").textContent);
 const B = JSON.parse(document.getElementById("bench-data").textContent);
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cssCache = {}; const css = n => cssCache[n] ??= getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = { good: css('--good'), close: css('--close'), off: css('--off'), missed: css('--miss'), trace: css('--trace'), line: css('--line'), mute: css('--mute'), dim: css('--dim'), accent: css('--accent') };
 const NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const name = m => NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
@@ -470,6 +474,15 @@ function setup(cv) {
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { g, w, h };
 }
+
+// Redraw only when the width changes: iOS Safari fires resize whenever its toolbar shrinks or grows
+// during a scroll, and redrawing every chart then would stall the scroll.
+const widthFns = []; let lastWidth = innerWidth, widthTimer;
+function onWidth(fn) { widthFns.push(fn); }
+addEventListener('resize', () => {
+  if (innerWidth === lastWidth) return;
+  clearTimeout(widthTimer); widthTimer = setTimeout(() => { lastWidth = innerWidth; widthFns.forEach(f => f()); }, 150);
+});
 
 // ---------------------------------------------------------------- the take
 const frames = T.frames.map(f => ({ t: f[0], m: f[1], db: f[2], cl: f[3] }));
@@ -538,7 +551,7 @@ function drawTrace() {
   // extra sounds counted
   L.extras.forEach(e => { g.fillStyle = C.off; g.fillRect(xOf(e[0]), yOf(e[2]) - 1.5, Math.max(2, xOf(e[1]) - xOf(e[0])), 3); });
   // measured pitch
-  g.save(); g.shadowColor = C.trace; g.shadowBlur = 4; g.strokeStyle = C.trace + 'cc'; g.lineWidth = 1.2; g.beginPath();
+  g.save(); g.strokeStyle = C.trace + 'cc'; g.lineWidth = 1.2; g.beginPath();
   let pen = false, last = null;
   for (const f of frames) {
     if (f.m === null || f.m < lowM - 1 || f.m > highM + 1 || (last !== null && Math.abs(f.m - last) > 0.8)) { pen = false; last = f.m; continue; }
@@ -571,6 +584,7 @@ function drawTrace() {
     g.strokeStyle = '#ffffff40'; g.beginPath(); g.moveTo(hoverX, 6); g.lineTo(hoverX, h - 20); g.stroke();
   }
 }
+function firstFrame(t) { let lo = 0, hi = frames.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (frames[m].t < t) lo = m + 1; else hi = m; } return lo; }
 function nearestFrame(t) { let lo = 0, hi = frames.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (frames[m].t < t) lo = m; else hi = m; } return Math.abs(frames[lo].t - t) < Math.abs(frames[hi].t - t) ? frames[lo] : frames[hi]; }
 function noteAt(t, m) {
   const L = T.levels[li]; let best = null, d = 1e9;
@@ -637,11 +651,25 @@ function renderCard() {
 }
 
 // ---------------------------------------------------------------- hero scope
+// Drawn ~30 times a second, only while it's on screen and the page isn't being scrolled, so the phone's
+// main thread stays free to paint the page as it scrolls. The glow is a wide faint stroke under a thin one
+// (canvas shadowBlur is slow on iPhone).
 (function scope() {
-  const cv = document.getElementById('scope'); let S = setup(cv); let start = null;
-  const span = 6; // seconds visible
-  addEventListener('resize', () => { S = setup(cv); });
-  function frame(ts) {
+  const cv = document.getElementById('scope'); let S = setup(cv), start = null, visible = true, lastDraw = 0, lastScroll = 0;
+  const span = 6, mono = css('--mono');
+  onWidth(() => { S = setup(cv); draw(performance.now()); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) tick(); }).observe(cv);
+  addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+  let pending = false;
+  function tick() { if (!pending && !reduce) { pending = true; requestAnimationFrame(loop); } }
+  function loop(ts) {
+    pending = false;
+    if (!visible || document.hidden) return;
+    if (ts - lastScroll > 250 && ts - lastDraw > 32) { lastDraw = ts; draw(ts); }
+    tick();
+  }
+  function draw(ts) {
     if (start === null) start = ts; const now = reduce ? 9 : ((ts - start) / 1000) % (duration - span) + span;
     const { g, w, h } = S; g.clearRect(0, 0, w, h);
     const t0 = now - span, mlo = lowM, mhi = highM;
@@ -650,20 +678,20 @@ function renderCard() {
       const n = T.levels[2].notes[k], s = T.score[k]; if (n.end < t0 || n.start > now) continue;
       g.fillStyle = (C[n.verdict] || C.missed) + '30'; g.fillRect(X(n.start), Y(s.midi + 0.3), X(n.end) - X(n.start), Y(s.midi - 0.3) - Y(s.midi + 0.3));
     }
-    g.save(); g.shadowColor = C.trace; g.shadowBlur = 12; g.strokeStyle = C.trace; g.lineWidth = 2; g.beginPath();
+    g.beginPath();
     let pen = false, last = null;
-    for (const f of frames) {
-      if (f.t < t0 || f.t > now) continue;
+    for (let i = firstFrame(t0); i < frames.length && frames[i].t <= now; i++) {
+      const f = frames[i];
       if (f.m === null || (last !== null && Math.abs(f.m - last) > 0.8)) { pen = false; last = f.m; continue; }
       if (pen) g.lineTo(X(f.t), Y(f.m)); else { g.moveTo(X(f.t), Y(f.m)); pen = true; } last = f.m;
     }
-    g.stroke(); g.restore();
+    g.strokeStyle = C.trace + '33'; g.lineWidth = 7; g.stroke();
+    g.strokeStyle = C.trace; g.lineWidth = 2; g.stroke();
     const head = nearestFrame(now);
-    g.fillStyle = '#fff'; g.font = '12px ' + css('--mono'); g.textAlign = 'right';
+    g.fillStyle = '#fff'; g.font = '12px ' + mono; g.textAlign = 'right';
     g.fillText(head.m === null ? '—' : `${(440 * Math.pow(2, (head.m - 69) / 12)).toFixed(1)} Hz  ${name(Math.round(head.m))} ${fmt((head.m - Math.round(head.m)) * 100)}¢`, w - 6, 16);
-    if (!reduce) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  draw(performance.now()); tick();
 })();
 
 // ---------------------------------------------------------------- YIN playground
@@ -705,7 +733,7 @@ function renderCard() {
     document.getElementById('yinOut').innerHTML = `true f₀ <b>${F.toFixed(2)} Hz</b> (period ${tp.toFixed(2)} samples) · picked τ = <b>${period.toFixed(2)}</b> by ${how} → <b>${est.toFixed(2)} Hz</b>, ${Math.abs(cents) < 600 ? `<b>${fmt(cents, 2)}¢</b> off` : `<b style="color:var(--off)">${(Math.round(cents / 1200 * 10) / 10)} octaves off</b>`}`;
   }
   [f0, noise, fund].forEach(i => i.addEventListener('input', run));
-  addEventListener('resize', run); run();
+  onWidth(run); run();
 })();
 
 // ---------------------------------------------------------------- alignment demo
@@ -757,14 +785,15 @@ function renderCard() {
     heard.forEach((h, j) => g.fillText(name(Math.round(h[0])), left + (j + 1.5) * cw, top - 10));
     g.textAlign = 'right'; written.forEach((wn, i) => g.fillText(name(wn[0]), left - 8, top + (i + 1.5) * ch + 3));
     g.textAlign = 'left'; g.fillText('heard →', left, 12); g.save(); g.translate(12, top + 40); g.rotate(-Math.PI / 2); g.fillText('written →', -40, 0); g.restore();
-    g.strokeStyle = C.trace; g.lineWidth = 2.5; g.shadowColor = C.trace; g.shadowBlur = 8; g.beginPath(); g.moveTo(left + 0.5 * cw, top + 0.5 * ch);
-    r.path.forEach(([i, j]) => g.lineTo(left + (j + 0.5) * cw, top + (i + 0.5) * ch)); g.stroke(); g.shadowBlur = 0;
+    g.beginPath(); g.moveTo(left + 0.5 * cw, top + 0.5 * ch);
+    r.path.forEach(([i, j]) => g.lineTo(left + (j + 0.5) * cw, top + (i + 0.5) * ch));
+    g.strokeStyle = C.trace + '33'; g.lineWidth = 8; g.stroke(); g.strokeStyle = C.trace; g.lineWidth = 2.5; g.stroke();
     r.path.forEach(([i, j, k]) => { g.fillStyle = k === 0 ? (Math.abs(heard[j - 1][0] - written[i - 1][0]) < 0.5 ? C.good : C.off) : k === 1 ? C.missed : C.close; g.beginPath(); g.arc(left + (j + 0.5) * cw, top + (i + 0.5) * ch, 4, 0, 7); g.fill(); });
     const pairs = r.path.filter(p => p[2] === 0).length, missed = r.path.filter(p => p[2] === 1).length, extra = r.path.filter(p => p[2] === 2).length;
     const wrong = r.path.filter(p => p[2] === 0 && Math.abs(heard[p[1] - 1][0] - written[p[0] - 1][0]) >= 0.5).length;
     document.getElementById('alignOut').innerHTML = `path: <b>${pairs}</b> paired (${wrong} at the wrong pitch) · <b>${missed}</b> missed · <b>${extra}</b> extra · total cost <b>${r.cost[n][m].toFixed(2)}</b>`;
   }
-  addEventListener('resize', run); run();
+  onWidth(run); run();
 })();
 
 // ---------------------------------------------------------------- credit curves
@@ -829,7 +858,7 @@ function renderAll() { drawTrace(); renderGrade(); renderCard(); drawCurves(); }
 sel = T.levels[li].notes.findIndex(n => n.verdict === 'close');
 if (sel < 0) sel = null;
 renderGrade(); renderCard(); drawCurves(); setView();
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 120); });
+onWidth(renderAll);
 })();
 </script>
 </body>
