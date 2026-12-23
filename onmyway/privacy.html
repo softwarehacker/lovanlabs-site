@@ -10,32 +10,46 @@
 <header><a class="brand" href="../index.html">Lovan Labs</a></header>
 <main>
   <h1>On My Way privacy policy</h1>
-  <p class="lead">Effective December 1, 2026</p>
+  <p class="lead">Effective December 23, 2026</p>
 
-  <div class="note"><strong>In short:</strong> your location never leaves your phone. Only your estimated arrival time is shared — only for an event you accepted, only during its time window — and sharing stops on its own when you arrive.</div>
+  <div class="note"><strong>In short:</strong> your location never leaves your phone. Only your estimated arrival time is shared, only for an event you joined or created, only during its time window, and sharing stops on its own when you arrive. The app shows you exactly what it sent.</div>
 
   <h2>What stays on your phone</h2>
   <ul>
     <li><strong>Your location.</strong> GPS positions are used on your phone to work out how far you are from the event. They are never uploaded or shared.</li>
+    <li><strong>The event's map position.</strong> When you join from an invite link, the place's coordinates travel in the part of the link after “#”, which browsers and apps never send to our server. Only the place's name is stored on the server.</li>
     <li><strong>Your calendar.</strong> On My Way looks at upcoming events with a place so it can offer to share your arrival time. Your calendar never leaves your phone.</li>
-    <li><strong>Motion.</strong> Whether you're walking or driving is used on your phone to make the arrival time more accurate.</li>
+    <li><strong>Motion.</strong> Whether you're walking or driving is worked out on your phone. Only the result (for example “driving”) is shared, as part of the arrival report.</li>
+    <li><strong>Your sharing record.</strong> The app keeps a record of every arrival report it sent, so you can check it under “What's shared”. It never leaves your phone, and you can delete it.</li>
   </ul>
 
   <h2>What leaves your phone</h2>
-  <p>For an event you've accepted, and only inside its time window, On My Way sends an <strong>arrival report</strong>: how many minutes away you are, the likely range, whether you're expected to be on time, and whether you've arrived. It contains <strong>no coordinates, address or map position</strong>. The people who invited you see this report.</p>
+  <p>For an event you've created or joined, and only inside its time window (from up to an hour before until you arrive or shortly after it starts), On My Way sends an <strong>arrival report</strong>: how many minutes away you are and the likely range, your expected arrival time, how likely you are to be on time, whether you're walking or driving, whether traffic is slowing you down, when your phone last checked, and whether you've arrived. It contains <strong>no coordinates, address, route, speed or map position</strong>.</p>
+  <p>When you create or join an event, your phone also sends the <strong>first name you enter</strong>, and when you create one, the <strong>event's name, time and place name</strong>.</p>
   <p>To work out travel time, your phone asks Apple Maps for directions, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
 
+  <h2>Who sees it</h2>
+  <ul>
+    <li><strong>Group events</strong> (the default for meetups): everyone who has the event's invite link sees the list of who's coming, with each person's first name and arrival report. Anyone the link is forwarded to sees the same list. Guests can choose to show their arrival time to the host only.</li>
+    <li><strong>Host-only events</strong> (for example appointments): only the host sees guests; each guest sees only themselves.</li>
+    <li><strong>Link previews.</strong> When an invite link is pasted into a chat, the preview shows the event's name, time and how many people are going. The host can turn the name and time off.</li>
+  </ul>
+
   <h2>Our server</h2>
-  <p>Our server passes arrival reports to the people at your event and tells your phone when to check again. It stores each event's invitation and the latest arrival report only as long as needed for that event, then deletes them. It uses Apple's push notification service to reach your phone.</p>
+  <p>Our server runs on Cloudflare. It passes arrival reports to the people at your event and tells your phone when to check again. For each event it keeps the name, time, place name, the first names of the people going and each person's latest arrival report. It deletes all of this within about an hour after the event's time window ends. Like any website, Cloudflare sees your internet address when your phone connects; we use it only to limit abuse (for example, too many new events a minute) and don't store it. Cloudflare's technical logs are kept for a few days.</p>
+  <p>We also keep <strong>daily totals</strong>, such as how many events were created or how many invite pages were opened that day. They are counts only, with nothing about who or where.</p>
+
+  <h2>Invite links and the clipboard</h2>
+  <p>If you tap “Get On My Way” on an invite page, the page copies that invite link so the app can open the right event after you install it. On its first launch, the app checks the clipboard once for an On My Way invite link. iPhone asks your permission before the app reads it, and nothing else on the clipboard is used or sent anywhere.</p>
 
   <h2>What we don't do</h2>
   <ul>
-    <li>No location history, tracking between events, or background checks outside an event's window.</li>
-    <li>No analytics, advertising or selling of data.</li>
+    <li>No location history, tracking between events, or location checks outside an event's window.</li>
+    <li>No accounts, no advertising, no third-party analytics, and no selling or sharing of data.</li>
   </ul>
 
   <h2>Your choices</h2>
-  <p>You choose which events to share with. You can stop sharing any time from the app, the lock screen or the Dynamic Island, and you can turn off location access in Settings.</p>
+  <p>You choose which events to share with. You can stop sharing any time from the app or the Lock Screen, choose to show your arrival time to the host only, and turn off location access in Settings. Deleting the app removes everything it kept on your phone.</p>
 
   <h2>Children</h2>
   <p>On My Way is not directed to children under 13.</p>
